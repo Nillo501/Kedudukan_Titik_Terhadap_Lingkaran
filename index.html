@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Materi Kedudukan Titik terhadap Lingkaran – Soal Acak</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:Poppins, sans-serif;
+  background:linear-gradient(135deg,#6a82fb,#fc5c7d);
+  color:#222;
+  padding:40px 20px;
+}
+
+/* JUDUL */
+h1{
+  text-align:center;
+  color:white;
+  font-size:2.7rem;
+  margin-bottom:40px;
+  text-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+/* SECTION CARD GLASS */
+.section{
+  background:rgba(255,255,255,0.95);
+  backdrop-filter:blur(10px);
+  padding:35px;
+  margin:35px auto;
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,.15);
+  max-width:1100px;
+  animation:fadeUp .7s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(50px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h2{
+  color:#4b5cff;
+  margin-bottom:15px;
+}
+
+h3{color:#ff4d8d}
+
+/* FORMULA */
+.formula{
+  background:#eef1ff;
+  border-left:6px solid #5f7cff;
+  padding:20px;
+  border-radius:10px;
+  font-size:1.3rem;
+  font-weight:600;
+  margin:20px 0;
+}
+
+/* CONTOH */
+.contoh{
+  background:#f3fff6;
+  border-left:6px solid #30c48d;
+  padding:20px;
+  border-radius:12px;
+  margin:25px 0;
+}
+
+/* TABEL */
+table{
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 8px 25px rgba(0,0,0,.1);
+}
+th{background:#5f7cff}
+
+/* BOX QUIZ */
+.soal-box{
+  background:white;
+  border-radius:20px;
+  padding:30px;
+  box-shadow:0 10px 30px rgba(0,0,0,.15);
+  transition:.3s;
+}
+.soal-box:hover{transform:scale(1.01)}
+
+.nomor-soal{
+  font-size:1.5rem;
+  color:#ff4d8d;
+  font-weight:700;
+}
+
+/* JAWABAN */
+.jawaban{
+  background:#eafff1;
+  border-left:6px solid #2ecc71;
+  border-radius:12px;
+  padding:20px;
+}
+
+/* BUTTON */
+button{
+  background:linear-gradient(90deg,#ff4d8d,#ff7eb3);
+  color:white;
+  border:none;
+  padding:14px 26px;
+  font-size:1.1rem;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:600;
+  transition:.3s;
+}
+button:hover{
+  transform:scale(1.08);
+  box-shadow:0 6px 20px rgba(0,0,0,.2);
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  color:white;
+  margin-top:40px;
+}
+/* =========================
+   FIX LAYOUT QUIZ (ANTI KE POTONG)
+========================= */
+.quiz-section{
+  background: linear-gradient(135deg,#667eea,#764ba2);
+  padding:70px 20px;
+  display:block;              /* ❗ hilangkan flex center */
+  border-radius: 25px;
+}
+
+.quiz-container{
+  max-width:850px;
+  margin:auto;
+  text-align:center;
+  color:white;
+}
+
+/* progress biar ga nempel atas */
+.progress-box{
+  background:white;
+  height:12px;
+  border-radius:20px;
+  overflow:hidden;
+  margin:30px 0;
+}
+
+.title{
+  font-size:42px;
+  margin-top:40px;
+  margin-bottom:10px;
+}
+
+.subtitle{
+  opacity:0.8;
+  margin-bottom:25px;
+}
+
+/* progress bar */
+.progress-box{
+  background:white;
+  height:12px;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:25px;
+}
+
+#progress-bar{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#00f260,#0575e6);
+  transition:0.4s;
+}
+
+/* card */
+.quiz-card{
+  background:white;
+  color:#333;
+  padding:35px;
+  border-radius:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+}
+
+.answers{
+  margin-top:20px;
+}
+
+.answer-btn{
+  display:block;
+  width:100%;
+  padding:15px;
+  margin:10px 0;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+  background:#f1f1f1;
+  transition:0.3s;
+}
+
+.answer-btn:hover{
+  background:#dfe6ff;
+}
+
+.selected{
+  background:#667eea !important;
+  color:white;
+}
+
+.next-btn{
+  margin-top:20px;
+  padding:12px 30px;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(90deg,#ff9966,#ff5e62);
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+.result{
+  margin-top:20px;
+  font-size:22px;
+  font-weight:bold;
+}
+/* OPTION QUIZ */
+.option-btn{
+  width:100%;
+  padding:16px;
+  margin:12px 0;
+  border:none;
+  border-radius:14px;
+  background:#eef2ff;
+  cursor:pointer;
+  font-weight:700;
+  font-size:17px;
+  color:#2d3748;              /* ← warna teks lebih gelap */
+  transition:0.25s;
+  box-shadow:0 4px 10px rgba(0,0,0,0.08);
+}
+
+/* hover sebelum jawab */
+.option-btn:hover{
+  background:#dbe4ff;
+  color:#1a237e;              /* ← teks jadi biru gelap */
+  transform:scale(1.03);
+}
+
+/* JAWABAN BENAR */
+.option-btn.correct{
+  background:linear-gradient(90deg,#00c853,#69f0ae);
+  color:#ffffff;              /* ← teks putih jelas */
+  box-shadow:0 6px 18px rgba(0,200,83,.4);
+}
+
+/* JAWABAN SALAH */
+.option-btn.wrong{
+  background:linear-gradient(90deg,#ff5252,#ff867f);
+  color:#ffffff;              /* ← teks putih jelas */
+  box-shadow:0 6px 18px rgba(255,82,82,.4);
+}
+
+/* tombol lain setelah jawab */
+.option-btn:disabled{
+  opacity:0.65;
+  filter:grayscale(20%);
+  cursor:not-allowed;
+}
+
+/* =========================
+   REVIEW HASIL QUIZ
+========================= */
+.review-box{
+  background: #ffffff;
+  border-left: 6px solid #667eea;
+  padding: 22px;
+  margin: 25px 0;
+  border-radius: 16px;
+  text-align: left;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  animation: fadeUp .5s ease;
+}
+
+.review-box h3{
+  color:#667eea;
+  margin-bottom:10px;
+}
+
+.review-box p{
+  margin:6px 0;
+  line-height:1.6;
+}
+
+/* warna jawaban user */
+.review-box p:nth-child(3){
+  color:#ff5e62;
+  font-weight:600;
+}
+
+/* warna jawaban benar */
+.review-box p:nth-child(4){
+  color:#00c853;
+  font-weight:700;
+}
+
+/* pembahasan */
+.review-box p:nth-child(5){
+  background:#eef2ff;
+  padding:12px;
+  border-radius:10px;
+  margin-top:10px;
+}
+.quiz-summary{
+  margin-top:20px;
+  background:white;
+  padding:30px;
+  border-radius:20px;
+  color:#333;
+}
+
+.summary-top{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+  margin-bottom:20px;
+}
+
+.badge{
+  padding:12px 20px;
+  border-radius:30px;
+  font-weight:700;
+  font-size:15px;
+}
+
+.correct{ background:#e6fff0; color:#00a651; }
+.wrong{ background:#ffeaea; color:#ff4d4d; }
+
+.review-item{
+  background:#f7f7f7;
+  padding:15px;
+  border-radius:12px;
+  margin:10px 0;
+}
+  </style>
+</head>
+<body>
+
+<h1>Kedudukan Titik terhadap Lingkaran 〇</h1>
+<h2 style="justify-self: center; color: rgb(81, 81, 213);">Made by Kelompok 6</h2>
+
+<div class="section">
+  <h2>1. Pengertian Dasar Lingkaran</h2>
+
+  <div style="background: #f0f4ff; padding: 20px; border-radius: 15px; margin-bottom: 20px;">
+    <p style="font-size: 18px; margin-bottom: 15px;">
+      <strong>📌 APA ITU LINGKARAN?</strong>
+    </p>
+    <p>
+      <strong>Lingkaran</strong> adalah himpunan semua titik pada bidang datar yang memiliki jarak sama terhadap
+      satu titik tertentu. Titik tertentu itu disebut <strong>titik pusat</strong>, sedangkan jarak yang sama itu
+      disebut <strong>jari-jari (r)</strong>.
+    </p>
+    <p style="background: #fff; padding: 15px; border-radius: 10px; margin-top: 15px;">
+      <strong>🎯 Analogi Sederhana:</strong> Bayangkan Anda menancapkan paku di papan (itu adalah pusat). 
+      Kemudian Anda mengikatkan tali sepanjang 10 cm ke paku, lalu menarik ujung tali lainnya dan berjalan mengelilingi paku 
+      sambil tetap menarik tali kencang. Jejak yang Anda buat itulah lingkaran! Panjang tali = jari-jari.
+    </p>
+  </div>
+
+  <div style="background: #e8f5e9; padding: 20px; border-radius: 15px; margin: 25px 0;">
+    <p style="font-size: 18px; margin-bottom: 15px;">
+      <strong>🔢 RUMUS DASAR LINGKARAN</strong>
+    </p>
+    <p>
+      Misalkan suatu lingkaran memiliki pusat <strong>P(h, k)</strong> dan jari-jari <strong>r</strong>.
+      Setiap titik <strong>T(x, y)</strong> pada lingkaran selalu memenuhi hubungan jarak:
+    </p>
+
+    <div class="formula" style="font-size: 24px; text-align: center; background: #fff;">
+      (x − h)² + (y − k)² = r²
+    </div>
+
+    <p style="margin-top: 15px;">
+      <strong>Darimana rumus ini berasal?</strong> Rumus ini adalah turunan dari rumus jarak antara dua titik. 
+      Jarak antara titik T(x,y) dan pusat P(h,k) adalah √[(x-h)² + (y-k)²]. Karena jarak ini harus sama dengan r, 
+      maka kedua ruas dikuadratkan untuk menghilangkan akar, sehingga diperoleh (x-h)² + (y-k)² = r².
+    </p>
+  </div>
+
+  <!-- Tempat gambar -->
+  <div style="text-align: center; margin: 30px 0;">
+    <img src="P.png" alt="Ilustrasi pusat dan jari-jari lingkaran" style="max-width: 20%; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.2);">
+    <p style="margin-top: 10px; font-style: italic;"><strong>P</strong> : pusat lingkaran, <strong>r</strong> : jari-jari lingkaran, <strong>T</strong> : titik pada lingkaran</p>
+  </div>
+
+  <div style="background: #fff3e0; padding: 20px; border-radius: 15px; margin: 25px 0;">
+    <p style="font-size: 18px; margin-bottom: 15px;">
+      <strong>📏 KEDUDUKAN TITIK TERHADAP LINGKARAN</strong>
+    </p>
+    <p>
+      Kedudukan suatu titik terhadap lingkaran ditentukan dengan membandingkan
+      <strong>jarak titik ke pusat lingkaran</strong> dengan <strong>jari-jari lingkaran</strong>.
+      Ada 3 kemungkinan:
+    </p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 15px; margin: 20px 0;">
+      <div style="flex: 1; min-width: 200px; background: #e3f2fd; padding: 15px; border-radius: 12px; border-left: 6px solid #2196f3;">
+        <div style="font-size: 40px; text-align: center; margin-bottom: 10px;">⬇️</div>
+        <h4 style="color: #1976d2; text-align: center;">DI DALAM</h4>
+        <p style="text-align: center; font-weight: bold;">jarak < r</p>
+        <p style="font-size: 14px; text-align: center;">Titik berada di area dalam lingkaran</p>
+      </div>
+      
+      <div style="flex: 1; min-width: 200px; background: #e8f5e8; padding: 15px; border-radius: 12px; border-left: 6px solid #4caf50;">
+        <div style="font-size: 40px; text-align: center; margin-bottom: 10px;">⚪</div>
+        <h4 style="color: #2e7d32; text-align: center;">PADA LINGKARAN</h4>
+        <p style="text-align: center; font-weight: bold;">jarak = r</p>
+        <p style="font-size: 14px; text-align: center;">Titik tepat di batas lingkaran</p>
+      </div>
+      
+      <div style="flex: 1; min-width: 200px; background: #ffebee; padding: 15px; border-radius: 12px; border-left: 6px solid #f44336;">
+        <div style="font-size: 40px; text-align: center; margin-bottom: 10px;">⬆️</div>
+        <h4 style="color: #c62828; text-align: center;">DI LUAR</h4>
+        <p style="text-align: center; font-weight: bold;">jarak > r</p>
+        <p style="font-size: 14px; text-align: center;">Titik berada di luar area lingkaran</p>
+      </div>
+    </div>
+
+    <div style="background: #fff; padding: 15px; border-radius: 10px; margin-top: 15px;">
+      <p>
+        <strong>💡 Catatan Penting:</strong> Dalam perhitungan matematika, kita tidak perlu menghitung jarak sebenarnya 
+        (yang melibatkan akar kuadrat). Cukup gunakan <strong>kuadrat jarak</strong> dengan membandingkan 
+        <strong>(x₁ - h)² + (y₁ - k)²</strong> dengan <strong>r²</strong>. Ini lebih efisien dan menghindari kesalahan hitung!
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>2. Persamaan Lingkaran & Cara Menentukan Kedudukan</h2>
+
+  <div style="background: #e8eaf6; padding: 20px; border-radius: 15px; margin-bottom: 25px;">
+    <p style="font-size: 18px; margin-bottom: 15px;">
+      <strong>📝 BENTUK-BENTUK PERSAMAAN LINGKARAN</strong>
+    </p>
+    
+    <p><strong>A. Bentuk Baku (Pusat (h,k)):</strong></p>
+    <div class="formula" style="background: #fff;">
+      (x − h)² + (y − k)² = r²
+    </div>
+    <p>
+      <strong>Contoh:</strong> (x - 3)² + (y + 2)² = 25 memiliki pusat (3, -2) dan r = 5
+    </p>
+
+    <p style="margin-top: 20px;"><strong>B. Bentuk Khusus (Pusat (0,0)):</strong></p>
+    <div class="formula" style="background: #fff;">
+      x² + y² = r²
+    </div>
+    <p>
+      <strong>Contoh:</strong> x² + y² = 36 memiliki pusat (0,0) dan r = 6
+    </p>
+
+    <p style="margin-top: 20px;"><strong>C. Bentuk Umum:</strong></p>
+    <div class="formula" style="background: #fff;">
+      x² + y² + Ax + By + C = 0
+    </div>
+    <p>
+      <strong>Contoh:</strong> x² + y² - 6x + 4y - 12 = 0<br>
+      <em>(Untuk mencari pusat dan jari-jari, harus diubah ke bentuk baku dengan melengkapi kuadrat)</em>
+    </p>
+  </div>
+
+  <div style="background: #fff9c4; padding: 20px; border-radius: 15px; margin: 25px 0;">
+    <p style="font-size: 18px; margin-bottom: 15px;">
+      <strong>🔍 LANGKAH-LANGKAH MENENTUKAN KEDUDUKAN TITIK</strong>
+    </p>
+
+    <p>Untuk menentukan kedudukan titik <strong>T(x₁, y₁)</strong> terhadap lingkaran:</p>
+
+    <div style="background: #fff; padding: 20px; border-radius: 12px; margin: 20px 0;">
+      <p style="font-weight: bold;">📌 LANGKAH 1: Hitung nilai K (kuadrat jarak)</p>
+      <div style="background: #f5f5f5; padding: 12px; border-radius: 8px; font-size: 20px; text-align: center; margin: 10px 0;">
+        K = (x₁ − h)² + (y₁ − k)²
+      </div>
+      <p><em>Jika pusat (0,0), maka K = x₁² + y₁²</em></p>
+
+      <p style="font-weight: bold; margin-top: 20px;">📌 LANGKAH 2: Bandingkan K dengan r²</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 15px 0;">
+        <div style="background: #e3f2fd; padding: 12px; border-radius: 8px;">
+          <strong>Jika K < r²</strong><br>
+          <span style="color: #1976d2;">Titik DI DALAM lingkaran</span>
+        </div>
+        <div style="background: #e8f5e8; padding: 12px; border-radius: 8px;">
+          <strong>Jika K = r²</strong><br>
+          <span style="color: #2e7d32;">Titik PADA lingkaran</span>
+        </div>
+        <div style="background: #ffebee; padding: 12px; border-radius: 8px; grid-column: span 2;">
+          <strong>Jika K > r²</strong><br>
+          <span style="color: #c62828;">Titik DI LUAR lingkaran</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background: #e1f5fe; padding: 15px; border-radius: 10px;">
+      <p><strong>🎯 Mengapa pakai K (kuadrat jarak) bukan jarak langsung?</strong></p>
+      <p>Karena menghitung jarak langsung perlu akar kuadrat yang merepotkan dan rawan kesalahan. Dengan kuadrat jarak, kita hanya perlu menjumlahkan kuadrat selisih koordinat, lalu membandingkan dengan r². Hasilnya sama! Contoh:</p>
+      <p>Jarak = √[(x₁-h)² + (y₁-k)²] dibandingkan dengan r<br>
+      ↔ √K dibandingkan dengan r<br>
+      ↔ K dibandingkan dengan r² (kedua ruas dikuadratkan)</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>3. Contoh Soal Lengkap + Pembahasan Detail</h2>
+  
+  <p style="margin-bottom: 25px;">Berikut adalah contoh soal dengan berbagai tipe dan pembahasan langkah demi langkah:</p>
+
+  <!-- CONTOH 1 -->
+  <div class="contoh" style="background: linear-gradient(135deg, #f5f0ff, #ffffff);">
+    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+      <span style="background: #4b5cff; color: white; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: bold; font-size: 20px;">1</span>
+      <h3 style="margin: 0; color: #4b5cff;">Contoh Soal: Titik di Dalam Lingkaran</h3>
+    </div>
+
+    <div style="background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+      <p><strong>📌 SOAL:</strong> Selidiki posisi titik <strong>P(1, 1)</strong> terhadap lingkaran <strong>x² + y² = 9</strong>.</p>
+      
+      <p><strong>📝 IDENTIFIKASI:</strong></p>
+      <ul>
+        <li>Bentuk persamaan: x² + y² = 9 → pusat (0,0), r² = 9, r = 3</li>
+        <li>Titik P(1,1) → x₁ = 1, y₁ = 1</li>
+      </ul>
+
+      <p><strong>🔍 PENYELESAIAN DETAIL:</strong></p>
+      
+      <div style="background: #f8f9ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+        <p><strong>Langkah 1: Hitung nilai K (kuadrat jarak)</strong></p>
+        <p>K = x₁² + y₁² = 1² + 1² = 1 + 1 = <strong>2</strong></p>
+      </div>
+
+      <div style="background: #f8f9ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+        <p><strong>Langkah 2: Bandingkan K dengan r²</strong></p>
+        <p>K = 2, r² = 9</p>
+        <p>Maka: 2 < 9 → <strong>K < r²</strong></p>
+      </div>
+
+      <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin: 15px 0;">
+        <p><strong>✅ KESIMPULAN:</strong></p>
+        <p>Karena K < r², maka titik <strong>P(1, 1) berada DI DALAM lingkaran</strong> x² + y² = 9.</p>
+      </div>
+
+      <p><strong>📊 INTERPRETASI GEOMETRIS:</strong> Jarak titik P ke pusat O(0,0) adalah √2 ≈ 1,41. Jari-jari lingkaran = 3. Karena 1,41 < 3, maka titik P jelas berada di dalam lingkaran. Bayangkan lingkaran dengan jari-jari 3, titik P hanya berjarak 1,41 dari pusat - berarti masih jauh di dalam!</p>
+    </div>
+  </div>
+
+  <!-- CONTOH 2 -->
+  <div class="contoh" style="background: linear-gradient(135deg, #f0fff4, #ffffff); margin-top: 30px;">
+    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+      <span style="background: #30c48d; color: white; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: bold; font-size: 20px;">2</span>
+      <h3 style="margin: 0; color: #30c48d;">Contoh Soal: Titik Tepat pada Lingkaran</h3>
+    </div>
+
+    <div style="background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+      <p><strong>📌 SOAL:</strong> Tentukan posisi titik <strong>Q(0, 5)</strong> terhadap lingkaran <strong>x² + y² = 25</strong>.</p>
+      
+      <p><strong>📝 IDENTIFIKASI:</strong></p>
+      <ul>
+        <li>Bentuk persamaan: x² + y² = 25 → pusat (0,0), r² = 25, r = 5</li>
+        <li>Titik Q(0,5) → x₁ = 0, y₁ = 5</li>
+      </ul>
+
+      <p><strong>🔍 PENYELESAIAN DETAIL:</strong></p>
+      
+      <div style="background: #f8f9ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+        <p><strong>Langkah 1: Hitung nilai K (kuadrat jarak)</strong></p>
+        <p>K = x₁² + y₁² = 0² + 5² = 0 + 25 = <strong>25</strong></p>
+      </div>
+
+      <div style="background: #f8f9ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+        <p><strong>Langkah 2: Bandingkan K dengan r²</strong></p>
+        <p>K = 25, r² = 25</p>
+        <p>Maka: 25 = 25 → <strong>K = r²</strong></p>
+      </div>
+
+      <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin: 15px 0;">
+        <p><strong>✅ KESIMPULAN:</strong></p>
+        <p>Karena K = r², maka titik <strong>Q(0, 5) terletak TEPAT PADA LINGKARAN</strong> x² + y² = 25.</p>
+      </div>
+
+      <p><strong>📊 INTERPRETASI GEOMETRIS:</strong> Jarak titik Q ke pusat O(0,0) adalah √(0² + 5²) = 5. Jari-jari lingkaran juga 5. Jadi titik Q berada tepat di batas lingkaran. Dalam koordinat Cartesius, titik (0,5) adalah titik potong lingkaran dengan sumbu Y positif.</p>
+      
+      <p><strong>💡 VERIFIKASI:</strong> Substitusi langsung (0,5) ke persamaan: 0² + 5² = 25 = r². Terbukti titik memenuhi persamaan lingkaran!</p>
+    </div>
+  </div>
+
+  <!-- CONTOH 3 -->
+  <div class="contoh" style="background: linear-gradient(135deg, #fff0f0, #ffffff); margin-top: 30px;">
+    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+      <span style="background: #ff4d8d; color: white; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: bold; font-size: 20px;">3</span>
+      <h3 style="margin: 0; color: #ff4d8d;">Contoh Soal: Titik di Luar Lingkaran (Pusat Tidak di (0,0))</h3>
+    </div>
+
+    <div style="background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+      <p><strong>📌 SOAL:</strong> Selidiki posisi titik <strong>R(6, 5)</strong> terhadap lingkaran <strong>(x − 2)² + (y − 2)² = 16</strong>.</p>
+      
+      <p><strong>📝 IDENTIFIKASI:</strong></p>
+      <ul>
+        <li>Bentuk persamaan: (x − 2)² + (y − 2)² = 16 → pusat (h,k) = (2,2), r² = 16, r = 4</li>
+        <li>Titik R(6,5) → x₁ = 6, y₁ = 5</li>
+      </ul>
+
+      <p><strong>🔍 PENYELESAIAN DETAIL:</strong></p>
+      
+      <div style="background: #f8f9ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+        <p><strong>Langkah 1: Hitung nilai K (kuadrat jarak ke pusat)</strong></p>
+        <p>K = (x₁ − h)² + (y₁ − k)² = (6 − 2)² + (5 − 2)²</p>
+        <p>K = (4)² + (3)² = 16 + 9 = <strong>25</strong></p>
+      </div>
+
+      <div style="background: #f8f9ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+        <p><strong>Langkah 2: Bandingkan K dengan r²</strong></p>
+        <p>K = 25, r² = 16</p>
+        <p>Maka: 25 > 16 → <strong>K > r²</strong></p>
+      </div>
+
+      <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin: 15px 0;">
+        <p><strong>✅ KESIMPULAN:</strong></p>
+        <p>Karena K > r², maka titik <strong>R(6, 5) berada DI LUAR lingkaran</strong> (x − 2)² + (y − 2)² = 16.</p>
+      </div>
+
+      <p><strong>📊 INTERPRETASI GEOMETRIS:</strong> Jarak titik R ke pusat (2,2) adalah √[(6-2)² + (5-2)²] = √(16 + 9) = √25 = 5. Jari-jari lingkaran = 4. Karena 5 > 4, maka titik R berada di luar lingkaran. Secara visual, titik R berjarak 5 satuan dari pusat, sementara batas lingkaran hanya 4 satuan.</p>
+      
+      <p><strong>🧮 RUMUS CEPAT:</strong> Untuk soal dengan pusat (h,k), langsung hitung (x₁-h)² + (y₁-k)² dan bandingkan dengan r². Tidak perlu mencari jarak sebenarnya!</p>
+    </div>
+  </div>
+
+  <!-- TAMBAHAN CONTOH 4: Bentuk Umum -->
+  <div class="contoh" style="background: linear-gradient(135deg, #f0f0ff, #ffffff); margin-top: 30px;">
+    <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 20px;">
+      <span style="background: #ff9800; color: white; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: bold; font-size: 20px;">4</span>
+      <h3 style="margin: 0; color: #ff9800;">Contoh Soal: Bentuk Umum (Perlu Melengkapi Kuadrat)</h3>
+    </div>
+
+    <div style="background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+      <p><strong>📌 SOAL:</strong> Tentukan kedudukan titik S(1, 2) terhadap lingkaran x² + y² - 4x + 6y - 12 = 0</p>
+      
+      <p><strong>📝 IDENTIFIKASI:</strong></p>
+      <ul>
+        <li>Bentuk umum: x² + y² - 4x + 6y - 12 = 0</li>
+        <li>Titik S(1,2) → x₁ = 1, y₁ = 2</li>
+        <li><strong>Perlu diubah ke bentuk baku dulu!</strong></li>
+      </ul>
+
+      <p><strong>🔍 PENYELESAIAN DETAIL:</strong></p>
+      
+      <div style="background: #f8f9ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+        <p><strong>Langkah 1: Ubah ke bentuk baku (melengkapi kuadrat)</strong></p>
+        <p>x² - 4x + y² + 6y = 12</p>
+        <p>(x² - 4x + 4) + (y² + 6y + 9) = 12 + 4 + 9</p>
+        <p>(x - 2)² + (y + 3)² = 25</p>
+        <p>Jadi: pusat (2, -3), r² = 25, r = 5</p>
+      </div>
+
+      <div style="background: #f8f9ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+        <p><strong>Langkah 2: Hitung nilai K</strong></p>
+        <p>K = (x₁ - h)² + (y₁ - k)² = (1 - 2)² + (2 - (-3))²</p>
+        <p>K = (-1)² + (5)² = 1 + 25 = <strong>26</strong></p>
+      </div>
+
+      <div style="background: #f8f9ff; padding: 15px; border-radius: 8px; margin: 15px 0;">
+        <p><strong>Langkah 3: Bandingkan K dengan r²</strong></p>
+        <p>K = 26, r² = 25</p>
+        <p>Maka: 26 > 25 → <strong>K > r²</strong></p>
+      </div>
+
+      <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin: 15px 0;">
+        <p><strong>✅ KESIMPULAN:</strong></p>
+        <p>Karena K > r², maka titik <strong>S(1, 2) berada DI LUAR lingkaran</strong>.</p>
+      </div>
+
+      <p><strong>💡 TIPS PENTING:</strong> Untuk bentuk umum, SELALU ubah ke bentuk baku dulu sebelum menentukan kedudukan titik. Jangan langsung substitusi titik ke bentuk umum!</p>
+    </div>
+  </div>
+
+  <!-- RINGKASAN -->
+  <div style="background: #fff; padding: 25px; border-radius: 15px; margin-top: 30px; border: 2px dashed #667eea;">
+    <h3 style="color: #667eea; margin-bottom: 15px;">📋 RINGKASAN CEPAT</h3>
+    
+    <div style="overflow-x: auto;">
+      <table style="width: 100%; border-collapse: collapse;">
+        <tr style="background: #667eea; color: white;">
+          <th style="padding: 12px;">Kondisi</th>
+          <th style="padding: 12px;">Kedudukan Titik</th>
+          <th style="padding: 12px;">Contoh</th>
+        </tr>
+        <tr style="background: #e3f2fd;">
+          <td style="padding: 12px; border: 1px solid #ddd;">K < r²</td>
+          <td style="padding: 12px; border: 1px solid #ddd;">🔵 DI DALAM</td>
+          <td style="padding: 12px; border: 1px solid #ddd;">Titik (1,1) pada x²+y²=9</td>
+        </tr>
+        <tr style="background: #e8f5e8;">
+          <td style="padding: 12px; border: 1px solid #ddd;">K = r²</td>
+          <td style="padding: 12px; border: 1px solid #ddd;">🟢 PADA LINGKARAN</td>
+          <td style="padding: 12px; border: 1px solid #ddd;">Titik (0,5) pada x²+y²=25</td>
+        </tr>
+        <tr style="background: #ffebee;">
+          <td style="padding: 12px; border: 1px solid #ddd;">K > r²</td>
+          <td style="padding: 12px; border: 1px solid #ddd;">🔴 DI LUAR</td>
+          <td style="padding: 12px; border: 1px solid #ddd;">Titik (6,5) pada (x-2)²+(y-2)²=16</td>
+        </tr>
+      </table>
+    </div>
+
+    <p style="margin-top: 20px; font-style: italic; text-align: center;">
+      "Kunci utama: hitung K = (x₁-h)² + (y₁-k)², bandingkan dengan r²!"
+    </p>
+  </div>
+</div>
+
+<section class="quiz-section">
+  <div class="quiz-container">
+    <!-- Tambahkan sebelum progress-box -->
+<div style="margin-bottom: 25px; background: rgba(255,255,255,0.2); padding: 20px; border-radius: 15px; backdrop-filter: blur(5px);">
+  <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 15px;">
+    <div style="color: white; font-weight: 600; font-size: 18px;">📊 Pengaturan Quiz:</div>
+    
+    <div>
+      <label for="soalCount" style="color: white; margin-right: 10px;">Jumlah Soal:</label>
+      <select id="soalCount" style="padding: 10px 20px; border-radius: 30px; border: none; background: white; font-weight: 600; cursor: pointer;">
+        <option value="5" selected>5 Soal (Cepat)</option>
+        <option value="10">10 Soal (Sedang)</option>
+        <option value="15">15 Soal (Lengkap)</option>
+        <option value="20">20 Soal (Latihan)</option>
+        <option value="25">25 Soal (Master)</option>
+      </select>
+    </div>
+    
+    <button id="applySettings" style="background: linear-gradient(90deg,#FFD700,#FFA500); color: white; border: none; padding: 10px 30px; border-radius: 30px; font-weight: 600; cursor: pointer; border: 2px solid white;">
+      🔄 Mulai Quiz Baru
+    </button>
+  </div>
+  
+  <div style="margin-top: 10px; color: #fff8e7; font-size: 14px; text-align: center;">
+    ⚡ Soal akan diacak setiap kali kamu memulai quiz baru!
+  </div>
+</div>
+    <h1 class="title">🧠 Quiz Matematika Lingkaran</h1>
+    <p class="subtitle">Uji pemahaman kamu tentang lingkaran</p>
+
+    <!-- Progress -->
+    <div class="progress-box">
+      <div id="progress-bar"></div>
+    </div>
+
+    <!-- Card soal -->
+    <div class="quiz-card">
+      <h2 id="question">Loading soal...</h2>
+
+      <div id="answers" class="answers"></div>
+<div id="explanationBox" class="jawaban" style="display:none;"></div>
+<button id="nextBtn" class="next-btn">Soal Berikutnya →</button>
+
+
+    <div id="result" class="result"></div>
+    <div id="finalResult" style="display:none;" class="quiz-summary">
+  <div class="summary-top">
+    <div class="badge correct">✅ <span id="correctCount"></span> Correct</div>
+    <div class="badge wrong">❌ <span id="wrongCount"></span> Incorrect</div>
+  </div>
+
+  <h2 style="margin-top:25px;">Review Questions</h2>
+  <div id="reviewList"></div>
+
+  <button onclick="location.reload()" class="next-btn">
+    🔁 Play Again
+  </button>
+</div>
+
+  </div>
+</section>
+
+<footer>
+  Matematika dengan materi kedudukan titik terhadap lingkaran
+</footer>
+
+<script>
+/* =========================
+   BANK SOAL (TETAP SAMA)
+========================= */
+const quizData = [
+{
+  question: "Persamaan lingkaran berpusat (0,0) berjari-jari 5 adalah…",
+  options: ["x²+y²=5", "x²+y²=25", "x+y=25", "x²+y²=10"],
+  answer: 1,
+  explanation: "📐 RUMUS: Lingkaran dengan pusat (0,0) memiliki persamaan x² + y² = r²\n\n🔍 LANGKAH:\n• Diketahui jari-jari (r) = 5\n• Maka r² = 5² = 25\n• Substitusi ke rumus: x² + y² = 25\n\n✅ KESIMPULAN: Persamaan yang benar adalah x² + y² = 25\n\n💡 TIPS: Ingat! Untuk pusat (0,0), persamaan selalu x²+y²=r². Jangan lupa mengkuadratkan jari-jarinya!"
+},
+{
+  question: "Titik (3,4) terhadap lingkaran x²+y²=25 berada…",
+  options: ["Di dalam", "Di luar", "Pada lingkaran", "Tidak tahu"],
+  answer: 2,
+  explanation: "📐 RUMUS: Kedudukan titik (x₁,y₁) terhadap lingkaran x²+y²=r² ditentukan oleh nilai K = x₁² + y₁²\n\n🔍 LANGKAH:\n• Titik (3,4): x=3, y=4\n• Hitung K = 3² + 4² = 9 + 16 = 25\n• Bandingkan dengan r² = 25\n• K = r² (25 = 25)\n\n✅ KESIMPULAN: Karena K = r², maka titik TEPAT PADA LINGKARAN\n\n💡 TIPS: Ingat aturannya:\n• K < r² → di dalam\n• K = r² → pada lingkaran\n• K > r² → di luar"
+},
+{
+  question: "Jari-jari lingkaran x²+y²=49 adalah…",
+  options: ["5", "6", "7", "8"],
+  answer: 2,
+  explanation: "📐 RUMUS: Persamaan lingkaran pusat (0,0): x² + y² = r²\n\n🔍 LANGKAH:\n• Dari soal: x² + y² = 49\n• Maka r² = 49\n• r = √49 = 7\n\n✅ KESIMPULAN: Jari-jari lingkaran = 7\n\n💡 TIPS: Jari-jari selalu positif (akar kuadrat dari r²). Perhatikan satuan!"
+},
+{
+  question: "Jika d < r maka titik berada…",
+  options: ["Di luar", "Di dalam", "Pada lingkaran", "Tidak mungkin"],
+  answer: 1,
+  explanation: "📐 KONSEP: d = jarak titik ke pusat lingkaran, r = jari-jari\n\n🔍 ANALISIS:\n• Jika titik lebih dekat ke pusat daripada jari-jari\n• Berarti titik masih di dalam area lingkaran\n• Analogi: seperti titik di dalam lingkaran yang berjari-jari r\n\n✅ KESIMPULAN: d < r → titik DI DALAM LINGKARAN\n\n💡 TIPS: Visualisasikan dengan lingkaran! Semakin kecil jarak ke pusat, semakin dalam posisinya."
+},
+{
+  question: "Bentuk umum persamaan lingkaran adalah…",
+  options: ["x²+y²+Ax+By+C=0", "x+y=0", "x²+y²=0", "Ax+By=C"],
+  answer: 0,
+  explanation: "📐 BENTUK UMUM: x² + y² + Ax + By + C = 0\n\n🔍 PENJELASAN:\n• Ini adalah bentuk umum lingkaran (general form)\n• Koefisien x² dan y² harus sama (dalam hal ini = 1)\n• A, B, C adalah konstanta\n• Untuk mencari pusat dan jari-jari, harus diubah ke bentuk baku dengan melengkapi kuadrat\n\n✅ BENTUK BAKU: (x - h)² + (y - k)² = r²\n\n💡 TIPS: Jika koefisien x² dan y² tidak sama, itu bukan lingkaran murni!"
+},
+{
+  question: "Jika K > r² maka titik…",
+  options: ["Di dalam", "Pada lingkaran", "Di luar", "Tidak tahu"],
+  answer: 2,
+  explanation: "📐 RUMUS: K = (x₁ - h)² + (y₁ - k)² (kuadrat jarak titik ke pusat)\n\n🔍 ANALISIS:\n• K > r² berarti kuadrat jarak > kuadrat jari-jari\n• Jarak titik ke pusat > jari-jari\n• Berarti titik berada di luar batas lingkaran\n\n✅ KESIMPULAN: K > r² → titik DI LUAR LINGKARAN\n\n💡 TIPS: Coba bayangkan lingkaran dengan tali: jika kamu menarik titik melebihi panjang tali (r), berarti di luar lingkaran!"
+},
+{
+  question: "Jika K = r² maka titik…",
+  options: ["Di dalam", "Di luar", "Pada lingkaran", "Tidak mungkin"],
+  answer: 2,
+  explanation: "📐 RUMUS: K = (x₁ - h)² + (y₁ - k)² (kuadrat jarak titik ke pusat)\n\n🔍 ANALISIS:\n• K = r² berarti kuadrat jarak = kuadrat jari-jari\n• Jarak titik ke pusat = jari-jari\n• Titik berada tepat di batas lingkaran\n\n✅ KESIMPULAN: K = r² → titik TEPAT PADA LINGKARAN\n\n💡 TIPS: Ini adalah definisi lingkaran itu sendiri! Semua titik pada lingkaran memenuhi K = r²"
+},
+{
+  question: "Pusat lingkaran (x−2)²+(y−3)²=16 adalah…",
+  options: ["(2,3)", "(-2,-3)", "(3,2)", "(4,4)"],
+  answer: 0,
+  explanation: "📐 RUMUS BENTUK BAKU: (x - h)² + (y - k)² = r²\n• h = koordinat x pusat\n• k = koordinat y pusat\n\n🔍 LANGKAH:\n• Persamaan: (x − 2)² + (y − 3)² = 16\n• Bandingkan dengan (x - h)² + (y - k)² = r²\n• Maka: h = 2, k = 3\n\n✅ KESIMPULAN: Pusat lingkaran = (2,3)\n\n💡 TIPS: Hati-hati dengan tanda! (x - 2) berarti h = +2, bukan -2"
+},
+{
+  question: "r dari (x−1)²+(y−1)²=9 adalah…",
+  options: ["2", "3", "4", "5"],
+  answer: 1,
+  explanation: "📐 RUMUS BENTUK BAKU: (x - h)² + (y - k)² = r²\n\n🔍 LANGKAH:\n• Persamaan: (x − 1)² + (y − 1)² = 9\n• Maka r² = 9\n• r = √9 = 3\n\n✅ KESIMPULAN: Jari-jari (r) = 3\n\n💡 TIPS: r selalu positif. r² = 9 bisa berarti r = 3 atau r = -3, tapi dalam geometri kita pakai yang positif!"
+},
+{
+  question: "Titik (0,0) pada lingkaran x²+y²=16 berada…",
+  options: ["Dalam", "Pada", "Luar", "Tidak tahu"],
+  answer: 0,
+  explanation: "📐 RUMUS: K = x₁² + y₁²\n\n🔍 LANGKAH:\n• Titik (0,0): x=0, y=0\n• Hitung K = 0² + 0² = 0\n• r² = 16\n• Bandingkan: 0 < 16 → K < r²\n\n✅ KESIMPULAN: Titik (0,0) berada DI DALAM lingkaran\n\n💡 TIPS: Titik (0,0) adalah pusat koordinat. Jika pusat lingkaran juga (0,0), maka titik ini adalah pusat lingkaran (pasti di dalam)"
+},
+{
+  question: "Titik (5,0) pada x²+y²=25 berada…",
+  options: ["Dalam", "Pada", "Luar", "Tidak tahu"],
+  answer: 1,
+  explanation: "📐 RUMUS: K = x₁² + y₁²\n\n🔍 LANGKAH:\n• Titik (5,0): x=5, y=0\n• Hitung K = 5² + 0² = 25 + 0 = 25\n• r² = 25\n• Bandingkan: 25 = 25 → K = r²\n\n✅ KESIMPULAN: Titik (5,0) berada TEPAT PADA LINGKARAN\n\n💡 TIPS: Ini adalah titik potong lingkaran dengan sumbu x positif"
+},
+{
+  question: "Titik (6,0) pada x²+y²=25 berada…",
+  options: ["Dalam", "Pada", "Luar", "Tidak tahu"],
+  answer: 2,
+  explanation: "📐 RUMUS: K = x₁² + y₁²\n\n🔍 LANGKAH:\n• Titik (6,0): x=6, y=0\n• Hitung K = 6² + 0² = 36 + 0 = 36\n• r² = 25\n• Bandingkan: 36 > 25 → K > r²\n\n✅ KESIMPULAN: Titik (6,0) berada DI LUAR lingkaran\n\n💡 TIPS: Coba bayangkan: lingkaran dengan jari-jari 5 (sampai titik (5,0)), maka (6,0) sudah melewati batas"
+},
+{
+  question: "Nilai r² lingkaran berjari-jari 8 adalah…",
+  options: ["16", "32", "64", "128"],
+  answer: 2,
+  explanation: "📐 RUMUS: r² = (jari-jari)²\n\n🔍 LANGKAH:\n• Jari-jari (r) = 8\n• r² = 8² = 8 × 8 = 64\n\n✅ KESIMPULAN: r² = 64\n\n💡 TIPS: Jangan tertukar! r² berbeda dengan 2r. r² untuk persamaan, 2r untuk diameter"
+},
+{
+  question: "Jika pusat lingkaran (3,2) maka h,k adalah…",
+  options: ["(3,2)", "(2,3)", "(-3,-2)", "(0,0)"],
+  answer: 0,
+  explanation: "📐 NOTASI: Dalam bentuk baku (x - h)² + (y - k)² = r²\n• h = koordinat x pusat\n• k = koordinat y pusat\n\n🔍 LANGKAH:\n• Diketahui pusat = (3,2)\n• Maka h = 3, k = 2\n• Jadi (h,k) = (3,2)\n\n✅ KESIMPULAN: h,k = (3,2)\n\n💡 TIPS: Jangan terbalik! h selalu untuk x, k selalu untuk y"
+},
+{
+  question: "Jika titik di luar lingkaran maka…",
+  options: ["K<r²", "K=r²", "K>r²", "K=0"],
+  answer: 2,
+  explanation: "📐 RUMUS: K = (x₁ - h)² + (y₁ - k)² (kuadrat jarak)\n\n🔍 ANALISIS:\n• Di luar lingkaran → jarak titik ke pusat > jari-jari\n• Jarak > r → kuadrat jarak > r²\n• Maka K > r²\n\n✅ KESIMPULAN: Titik di luar → K > r²\n\n💡 TIPS: Ini kebalikan dari titik di dalam (K < r²). Ingat perbandingannya!"
+},
+{
+  question: "Titik (2,2) pada x²+y²=8 berada…",
+  options: ["Dalam", "Pada", "Luar", "Tidak tahu"],
+  answer: 1,
+  explanation: "📐 RUMUS: K = x₁² + y₁²\n\n🔍 LANGKAH:\n• Titik (2,2): x=2, y=2\n• Hitung K = 2² + 2² = 4 + 4 = 8\n• r² = 8\n• Bandingkan: 8 = 8 → K = r²\n\n✅ KESIMPULAN: Titik (2,2) berada TEPAT PADA LINGKARAN\n\n💡 TIPS: Cek: √(2²+2²) = √8 ≈ 2.83, sama dengan jari-jari (√8)"
+},
+{
+  question: "Titik (1,1) pada x²+y²=8 berada…",
+  options: ["Dalam", "Pada", "Luar", "Tidak tahu"],
+  answer: 0,
+  explanation: "📐 RUMUS: K = x₁² + y₁²\n\n🔍 LANGKAH:\n• Titik (1,1): x=1, y=1\n• Hitung K = 1² + 1² = 1 + 1 = 2\n• r² = 8\n• Bandingkan: 2 < 8 → K < r²\n\n✅ KESIMPULAN: Titik (1,1) berada DI DALAM lingkaran\n\n💡 TIPS: Semakin kecil nilai K dibanding r², semakin dekat titik ke pusat"
+},
+{
+  question: "Jika r=10 maka r²=…",
+  options: ["20", "50", "100", "200"],
+  answer: 2,
+  explanation: "📐 RUMUS: r² = (jari-jari)²\n\n🔍 LANGKAH:\n• r = 10\n• r² = 10² = 10 × 10 = 100\n\n✅ KESIMPULAN: r² = 100\n\n💡 TIPS: Hafalkan kuadrat bilangan penting: 5²=25, 6²=36, 7²=49, 8²=64, 9²=81, 10²=100"
+},
+{
+  question: "Jika K=50 dan r²=25 maka titik…",
+  options: ["Dalam", "Pada", "Luar", "Tidak tahu"],
+  answer: 2,
+  explanation: "📐 RUMUS: Bandingkan K dengan r²\n\n🔍 LANGKAH:\n• K = 50\n• r² = 25\n• 50 > 25 → K > r²\n\n✅ KESIMPULAN: Karena K > r², titik berada DI LUAR lingkaran\n\n💡 TIPS: Nilai K dua kali lipat r², berarti jarak titik ke pusat √50 ≈ 7.07, sedangkan jari-jari = 5. Jelas lebih besar!"
+},
+{
+  question: "Jika K=16 dan r²=25 maka titik…",
+  options: ["Dalam", "Pada", "Luar", "Tidak tahu"],
+  answer: 0,
+  explanation: "📐 RUMUS: Bandingkan K dengan r²\n\n🔍 LANGKAH:\n• K = 16\n• r² = 25\n• 16 < 25 → K < r²\n\n✅ KESIMPULAN: Karena K < r², titik berada DI DALAM lingkaran\n\n💡 TIPS: K = 16 berarti jarak titik = √16 = 4, sedangkan jari-jari = 5. Berarti titik masih di dalam lingkaran!"
+}
+];
+
+/* =========================
+   VARIABEL GLOBAL
+========================= */
+let correctCount = 0;
+let wrongCount = 0;
+let currentQuestion = 0;
+let score = 0;
+let selected = null;
+let reviewAnswers = [];
+
+// Variabel untuk soal aktif dan jumlah soal
+let activeQuestions = [];
+let MAX_QUESTIONS = 5; // Hanya 5 soal
+
+// Fungsi untuk mengambil soal acak
+function getRandomQuestions(count) {
+  const shuffled = [...quizData];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled.slice(0, count);
+}
+
+// Di resetQuiz, panggil dengan MAX_QUESTIONS
+activeQuestions = getRandomQuestions(MAX_QUESTIONS);
+
+// Elemen DOM
+const questionEl = document.getElementById("question");
+const answersEl = document.getElementById("answers");
+const nextBtn = document.getElementById("nextBtn");
+const resultEl = document.getElementById("result");
+const progressBar = document.getElementById("progress-bar");
+const finalResultEl = document.getElementById("finalResult");
+const quizCardEl = document.querySelector(".quiz-card");
+const correctCountEl = document.getElementById("correctCount");
+const wrongCountEl = document.getElementById("wrongCount");
+const reviewListEl = document.getElementById("reviewList");
+
+/* =========================
+   FUNGSI UTAMA
+========================= */
+
+// Fungsi untuk mengambil soal acak sebanyak n
+function getRandomQuestions(count) {
+  // Copy array quizData
+  const shuffled = [...quizData];
+  
+  // Acak array dengan algoritma Fisher-Yates
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  
+  // Ambil sebanyak count (pastikan tidak melebihi total soal)
+  const limitedCount = Math.min(count, shuffled.length);
+  return shuffled.slice(0, limitedCount);
+}
+
+// Fungsi untuk mereset quiz
+function resetQuiz() {
+  // Reset semua variabel
+  currentQuestion = 0;
+  score = 0;
+  correctCount = 0;
+  wrongCount = 0;
+  selected = null;
+  reviewAnswers = [];
+  
+  // Ambil soal acak sesuai jumlah yang dipilih
+  activeQuestions = getRandomQuestions(MAX_QUESTIONS);
+  
+  // Update informasi jumlah soal yang dimainkan
+  console.log(`Memainkan ${activeQuestions.length} soal dari ${quizData.length} total soal`);
+  
+  // Sembunyikan hasil sebelumnya
+  if (finalResultEl) finalResultEl.style.display = "none";
+  if (quizCardEl) quizCardEl.style.opacity = "1";
+  
+  // Muat soal pertama
+  loadQuestion();
+}
+
+// Fungsi untuk memuat soal
+function loadQuestion() {
+  selected = null;
+  
+  // Cek apakah sudah mencapai batas maksimal soal
+  if (currentQuestion >= activeQuestions.length) {
+    showResult();
+    return;
+  }
+  
+  const q = activeQuestions[currentQuestion];
+  questionEl.innerHTML = `${currentQuestion + 1}. ${q.question}`;
+  answersEl.innerHTML = "";
+
+  q.options.forEach((opt, index) => {
+    const btn = document.createElement("button");
+    btn.innerText = opt;
+    btn.classList.add("option-btn");
+    btn.onclick = () => selectAnswer(index, btn);
+    answersEl.appendChild(btn);
+  });
+
+  // Update progress bar
+  const progress = (currentQuestion / activeQuestions.length) * 100;
+  progressBar.style.width = progress + "%";
+}
+
+// Fungsi saat memilih jawaban
+function selectAnswer(index, button) {
+  if (selected !== null) return;
+  selected = index;
+
+  const correct = activeQuestions[currentQuestion].answer;
+  const buttons = document.querySelectorAll(".option-btn");
+
+  buttons.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === correct) btn.classList.add("correct");
+    if (i === index && i !== correct) btn.classList.add("wrong");
+  });
+
+  const isCorrect = index === correct;
+  if (isCorrect) {
+    score++;
+    correctCount++;
+  } else {
+    wrongCount++;
+  }
+
+  reviewAnswers.push({
+    question: activeQuestions[currentQuestion].question,
+    userAnswer: activeQuestions[currentQuestion].options[index],
+    correctAnswer: activeQuestions[currentQuestion].options[correct],
+    explanation: activeQuestions[currentQuestion].explanation,
+    isCorrect: isCorrect
+  });
+}
+
+// Fungsi untuk menampilkan hasil
+function showResult() {
+  if (finalResultEl) finalResultEl.style.display = "block";
+  if (quizCardEl) quizCardEl.style.opacity = "1";
+
+  if (correctCountEl) correctCountEl.innerText = correctCount;
+  if (wrongCountEl) wrongCountEl.innerText = wrongCount;
+
+  const percent = Math.round((correctCount / activeQuestions.length) * 100);
+  
+  // Pesan motivasi berdasarkan skor
+  let motivasi = "";
+  if (percent >= 90) motivasi = "🌟 Luar Biasa! Kamu benar-benar menguasai materi!";
+  else if (percent >= 75) motivasi = "👍 Bagus! Tingkatkan lagi sedikit!";
+  else if (percent >= 60) motivasi = "📚 Cukup, tapi masih perlu belajar lagi";
+  else motivasi = "💪 Semangat! Pelajari lagi materi dan coba sekali lagi";
+
+  let reviewHTML = `
+    <div style="text-align: center; margin-bottom: 30px; padding: 20px; background: linear-gradient(135deg,#667eea,#764ba2); color: white; border-radius: 15px;">
+      <h3 style="font-size: 32px; margin-bottom: 10px;">Skor Kamu: ${percent}%</h3>
+      <p style="font-size: 18px;">${correctCount} benar dari ${activeQuestions.length} soal</p>
+      <p style="font-size: 16px; font-style: italic; margin-top: 10px;">${motivasi}</p>
+    </div>
+  `;
+  
+  reviewAnswers.forEach((item, i) => {
+    const statusIcon = item.isCorrect ? "✅" : "❌";
+    const statusColor = item.isCorrect ? "#00c853" : "#ff5252";
+    
+    reviewHTML += `
+      <div class="review-item" style="border-left: 6px solid ${statusColor}; margin-bottom: 25px; padding: 20px;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+          <span style="background: ${statusColor}; color: white; padding: 5px 15px; border-radius: 20px; font-weight: bold;">
+            ${statusIcon} Soal #${i+1}
+          </span>
+        </div>
+        
+        <p style="font-weight: 600; margin-bottom: 15px;">${item.question}</p>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; background: #f8f9fa; padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+          <div>
+            <div style="color: #666; font-size: 12px;">JAWABAN KAMU</div>
+            <div style="font-weight: 600; color: ${item.isCorrect ? '#00c853' : '#ff5252'};">
+              ${item.userAnswer || "Tidak menjawab"}
+            </div>
+          </div>
+          <div>
+            <div style="color: #666; font-size: 12px;">JAWABAN BENAR</div>
+            <div style="font-weight: 600; color: #00c853;">${item.correctAnswer}</div>
+          </div>
+        </div>
+        
+        <div style="background: #e3f2fd; padding: 15px; border-radius: 10px;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+            <span style="font-size: 20px;">📚</span>
+            <span style="font-weight: 700; color: #1976d2;">PENJELASAN:</span>
+          </div>
+          <p style="margin: 0; line-height: 1.6; white-space: pre-line;">${item.explanation}</p>
+        </div>
+      </div>
+    `;
+  });
+
+  if (reviewListEl) reviewListEl.innerHTML = reviewHTML;
+  
+  // Scroll ke hasil
+  if (finalResultEl) {
+    finalResultEl.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+/* =========================
+   EVENT LISTENERS
+========================= */
+
+// Tombol Next
+nextBtn.onclick = () => {
+  if (selected === null) {
+    alert("📢 Pilih jawaban dulu ya!");
+    return;
+  }
+
+  currentQuestion++;
+  if (currentQuestion < activeQuestions.length) {
+    loadQuestion();
+  } else {
+    showResult();
+  }
+};
+
+// Tombol Apply Settings (Mulai Quiz Baru)
+document.getElementById("applySettings").addEventListener("click", function() {
+  const selectedCount = parseInt(document.getElementById("soalCount").value);
+  MAX_QUESTIONS = selectedCount;
+  resetQuiz();
+});
+
+/* =========================
+   INISIALISASI PERTAMA
+========================= */
+
+// Jalankan reset quiz pertama kali
+resetQuiz();
+
+// Tambahkan proteksi jika user mencoba submit tanpa jawab
+window.addEventListener('keypress', (e) => {
+  if (e.key === 'Enter' && selected === null) {
+    alert("📢 Pilih jawaban dulu dengan mengklik pilihan yang tersedia!");
+  }
+});
+</script>
+
+
+
+
+</body>
+</html>
